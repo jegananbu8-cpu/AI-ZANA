@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI ZANA - Premium AI Chatbot</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Firebase Configuration -->
+  <meta name="firebase-api-key" content="">
+  <meta name="firebase-auth-domain" content="">
+  <meta name="firebase-project-id" content="">
+  <meta name="firebase-storage-bucket" content="">
+  <meta name="firebase-messaging-sender-id" content="">
+  <meta name="firebase-app-id" content="">
+  <meta name="firebase-measurement-id" content="">
+</head>
+<body>
+  <div class="app">
+    <!-- Authentication State -->
+    <div id="authState" class="auth-state">
+      <div class="auth-container">
+        <div class="logo">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+            <line x1="9" y1="9" x2=9.01 y2="9"/>
+            <line x1="15" y1="9" x2="15.01" y2="9"/>
+          </svg>
+          <h1>AI ZANA</h1>
+        </div>
+        <p class="subtitle">Premium AI Chatbot with Private Conversations</p>
+        
+        <div class="auth-buttons">
+          <button id="loginBtn" class="btn-primary">Login with Google</button>
+          <button id="signupBtn" class="btn-secondary">Get Started</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Chat Interface -->
+    <div id="chatState" class="chat-state hidden">
+      <div class="top-bar">
+        <button id="menuBtn" class="menu-btn" aria-label="Menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <span id="pageTitle">Chats</span>
+        <button id="newConversationBtn" class="btn-new-conversation" aria-label="New conversation">
+          + New Chat
+        </button>
+      </div>
+
+      <!-- Conversations Sidebar -->
+      <div class="sidebar">
+        <div class="sidebar-header">
+          <h3>Recent Chats</h3>
+          <button id="clearAllBtn" class="btn-clear-all" aria-label="Clear all chats">
+            Clear all
+          </button>
+        </div>
+        <div id="conversationsList" class="conversations-list">
+          <!-- Conversations will be populated here -->
+          <p class="empty-state" id="emptyState">No conversations yet. Start a new chat!</p>
+        </div>
+      </div>
+
+      <!-- Chat Area -->
+      <div class="chat-area">
+        <div class="chat-header" id="chatHeader">
+          <!-- Conversation title and controls -->
+          <div class="conversation-info">
+            <span id="conversationTitle">New Conversation</span>
+            <div class="conversation-actions">
+              <button id="renameConversationBtn" class="btn-action" aria-label="Rename conversation" style="display:none;">
+                ✎
+              </button>
+              <button id="deleteConversationBtn" class="btn-action-danger" aria-label="Delete conversation" style="display:none;">
+                🗑
+              </button>
+            </div>
+          </div>
+          <button id="closeChatBtn" class="btn-close" aria-label="Close chat" style="display:none;">×</button>
+        </div>
+
+        <div class="messages-container" id="messagesContainer">
+          <!-- Messages will be populated here -->
+          <p class="empty-state" id="emptyMessages">Start the conversation by sending a message below.</p>
+        </div>
+
+        <div class="message-input-area">
+          <div class="input-wrapper">
+            <textarea 
+              id="messageInput" 
+              class="message-input" 
+              placeholder="Type your message..." 
+              rows="1"
+              aria-label="Message input"
+            ></textarea>
+            <button id="sendBtn" class="send-btn" aria-label="Send message">
+              Send
+            </button>
+          </div>
+          <div class="input-hint" id="inputHint">Press Ctrl+Enter or double-tap to send</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

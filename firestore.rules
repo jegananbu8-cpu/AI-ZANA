@@ -1,0 +1,33 @@
+/*
+  Firestore Security Rules for AI ZANA
+  
+  Database structure:
+  users/{userId}/conversations/{conversationId}/messages/{messageId}
+  
+  Rules ensure that users can only access their own conversations and messages.
+*/
+
+rules_version = '2';
+
+service cloud.firestore {
+  match /users/{userId} {
+    // Users can only access their own conversation data
+    match /conversations/{conversationId} {
+      allow read, write: if request.auth != null
+        && request.auth.uid == userId;
+
+      // Messages subcollection
+      match /messages/{messageId} {
+        allow read: if request.auth != null
+          && request.auth.uid == userId;
+
+        allow create: if request.auth != null
+          && request.auth.uid == userId;
+      }
+    }
+
+    // Root-level access control: deny all
+    match / { path = "**" }
+      allow read, write: if false;
+  }
+}
